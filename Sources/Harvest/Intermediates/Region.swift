@@ -12,8 +12,8 @@ public struct Region: Codable, Equatable, Hashable {
     
     public let triangle: Triangle
     
-    public let surface: LatticeSlice<SurfaceChunk, Hexagon, Triangle, SurfaceVertex>?
-    public let water: LatticeSlice<WaterChunk, Triangle, Triangle, WaterTile>?
+    public let surface: Slice<Hexagon, SurfaceVertex>?
+    public let water: Slice<Triangle, WaterTile>?
     
     public init(empty triangle: Triangle) {
         
@@ -23,8 +23,8 @@ public struct Region: Codable, Equatable, Hashable {
     }
     
     internal init(_ triangle: Triangle,
-                  surface: LatticeSlice<SurfaceChunk, Hexagon, Triangle, SurfaceVertex>?,
-                  water: LatticeSlice<WaterChunk, Triangle, Triangle, WaterTile>?) {
+                  surface: Slice<Hexagon, SurfaceVertex>?,
+                  water: Slice<Triangle, WaterTile>?) {
         
         self.triangle = triangle
         

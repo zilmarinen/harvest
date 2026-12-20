@@ -19,10 +19,4 @@ public class WaterChunk: TileChunk<Triangle>, HasModel {
         
         set(ModelComponent())
     }
-    
-    @available(*, unavailable)
-    required init(from decoder: any Decoder) throws {
-        
-        try super.init(from: decoder)
-    }
 }
